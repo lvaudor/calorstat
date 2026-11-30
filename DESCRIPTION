@@ -1,0 +1,20 @@
+Package: calorstat
+Type: Package
+Title: A package and app to analyse urban heat in Lyon.
+Version: 0.1.0
+Authors@R: c(
+    person(
+      "Master", "GeoNum",
+      email = "jane@example.com",
+      role = c("aut", "cre")
+    )
+  )
+Description: This package (and shiny app) shows data relative to urban heat on the Lyon metropole area.
+License: GPL-2
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.3
+Imports: 
+    leaflet,
+    sf,
+    shiny
