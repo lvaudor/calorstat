@@ -12,7 +12,7 @@ grah_reg <- function(data,
                      label_x = NULL, 
                      label_y = NULL
 ){
-  # Gestion dynamique du nom des axes en fcontion de la variable choisie
+  # Gestion dynamique du nom des axes en fonction de la variable choisie
   if (is.null(label_x)) label_x <- as_label(enquo(x_choix))
   if (is.null(label_y)) label_y <- as_label(enquo(y_choix))
   
