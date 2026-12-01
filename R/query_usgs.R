@@ -1,4 +1,4 @@
-#' Query the USGS M2M API
+#' Query one of the USGS M2M API enpoints.
 #' @param endpoint The API access point (e.g., "login-token", "scene-search")
 #' @param parameters The parameters to send in the request body
 #' @param session The session token for authenticated requests (default: NULL)

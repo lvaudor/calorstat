@@ -2,7 +2,7 @@
 % Please edit documentation in R/query_usgs.R
 \name{query_usgs}
 \alias{query_usgs}
-\title{Query the USGS M2M API}
+\title{Query one of the USGS M2M API enpoints.}
 \usage{
 query_usgs(endpoint, parameters, session = NULL)
 }
@@ -17,5 +17,5 @@ query_usgs(endpoint, parameters, session = NULL)
 Data frame of available scenes
 }
 \description{
-Query the USGS M2M API
+Query one of the USGS M2M API enpoints.
 }
