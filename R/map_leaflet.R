@@ -64,5 +64,4 @@ prepa_data = function(){
   return(iris)
 }
 
-dict<- read.csv2("/calorstat/dictionnaire_variables.csv", sep=",")
 
