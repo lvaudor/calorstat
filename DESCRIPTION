@@ -19,6 +19,8 @@ Imports:
     ggpmisc,
     happign,
     leaflet,
+    proustr,
+    RColorBrewer,
     rlang,
     sf,
     shiny
