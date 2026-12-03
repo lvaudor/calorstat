@@ -1,8 +1,3 @@
-## Libraries
-library(ggplot2)
-library(ggpmisc)
-library(rlang)
-
 ## Fonction pour un graphique avec une courbe de régression
 grah_reg <- function(data,
                      x_choix, 
