@@ -1,7 +1,7 @@
 #' Cette fonction crée la carte leaflet qui montre les iris au niveau de la métropole
 #' @export
-carte_leaflet=function(){
-  iris=prepare_iris()
+carte_leaflet=function(variable = "tx_zone_artificialisee"){
+  iris=prepa_data()
 #iris_test <- prepare_iris()
   
   Titre = "Titre2" # fonction titre à adapter
@@ -63,4 +63,6 @@ prepa_data = function(){
   
   return(iris)
 }
+
+dict<- read.csv2("/calorstat/dictionnaire_variables.csv", sep=",")
 
