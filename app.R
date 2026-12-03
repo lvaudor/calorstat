@@ -19,7 +19,8 @@ ui <- fluidPage(
           column(width=3,
                  h2("paramètres")),
           column(width=6,
-                 h2("carte")),
+                 h2("carte"),
+                 leaflet::leafletOutput("map", height = 400)),
           column(width=3,
                  h2("graphique"))
         ),#fin fluidRow
@@ -43,6 +44,7 @@ ui <- fluidPage(
 # SERVER
 
 server <- function(input, output) {
+  output$map=leaflet::renderLeaflet({carte_leaflet()})
 }
 
 # Lancement de l'application
