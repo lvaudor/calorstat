@@ -1,14 +1,14 @@
 #' Fonction pour un graphique avec une courbe de régression
 #' @param data Le jeu de données utilisé pour la fonction
-#' @param x_choix Choix de la variable en x (abscisse)
-#' @param y_choix Choix de la variable en y (ordonnée)
+#' @param x_choix Choix de la variable en x (abscisse). Passé entre guillemets.
+#' @param y_choix Choix de la variable en y (ordonnée). Passé entre guillemets.
 #' @param log_x Applique un log sur la variable x, soit une multiplication de la variable par une constante (default: FALSE)
 #' @param log_y Applique un log sur la variable y, soit une multiplication de la variable par une constante (default: FALSE)
 #' @param label_x Définit le nom de la légende de l'axe x (default: NULL), soit le nom de la variable x
 #' @param label_y Définit le nom de la légende de l'axe y (default: NULL), soit le nom de la variable y
+#' @export
 #' @return Un graphique avec une courbe de régression
-
-grah_reg <- function(data,
+graph_reg <- function(data,
                      x_choix, 
                      y_choix, 
                      log_x = FALSE, 
@@ -17,7 +17,7 @@ grah_reg <- function(data,
                      label_y = NULL
 ){
   # Gestion dynamique du nom des axes en fonction de la variable choisie
-  if (is.null(label_x)) label_x <- rlang::as_label(enquo(x_choix))
+  if (is.null(label_x)) label_x <- rlang::as_label(rlang::enquo(x_choix))
   if (is.null(label_y)) label_y <- rlang::as_label(enquo(y_choix))
   
   # Pour les log()
@@ -64,6 +64,5 @@ grah_reg <- function(data,
       x = label_x, 
       y = label_y,
       caption = c("GEONUM, 2026", "Sources : ???, 2026"))
-  
   return(graph)  
 }
