@@ -1,4 +1,4 @@
-
+dicovar=read.csv("dictionnaire_variables.csv")
 ui <- fluidPage(
   tags$head(tags$link(rel="stylesheet",
                       type="text/css",
@@ -17,7 +17,9 @@ ui <- fluidPage(
         h1("Ceci est un titre de niveau 1"),
         fluidRow(
           column(width=3,
-                 h2("paramètres")),
+                 h2("paramètres"),
+                 selectInput("var1", "Choisir une variable", choices = dicovar$Nom_var)
+                 ),
           column(width=6,
                  h2("carte"),
                  leaflet::leafletOutput("map", height = 400)),
