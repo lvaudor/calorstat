@@ -37,21 +37,32 @@ carte_leaflet=function(){
   return(map)
 }
 
-
-##import de la couche de donnée
-
-donnees <- read.csv("data/iris_cosia.csv", sep = ",")
-
-##jointure
-iris_jointure=iris |> dplyr::mutate(code_iris=as.integer(code_iris)) |> dplyr::left_join(donnees,by="code_iris")
-
-
+#################################################################
 ##la palette de couleur
-pal <- leaflet::colorNumeric(
-  palette = c("#FAF6F1", "#F79913", "#C80D0B"),
-  domain = iris$tx_zone_artificialisee
-)
+prepa_palette = function(donnees, variable = "tx_zone_artificialisee"){
+  pal <- leaflet::colorNumeric(
+    palette = c("#FAF6F1", "#F79913", "#C80D0B"),
+    domain = donnees[[variable]]
+  )
+  return(pal)
+}
+
+##préparation des données
+prepa_data = function(variable = "tx_zone_artificialisee"){
+  iris <- prepare_iris()
+  
+  ##import de la couche de donnée
+  donnees <- read.csv("data/iris_cosia.csv", sep = ",")
+  
+  ##jointure
+  iris <- iris |>
+    dplyr::mutate(code_iris = as.integer(code_iris)) |>
+    dplyr::left_join(donnees, by = "code_iris")
+  
+  return(iris)
+}
+
+test <- prepa_data()
+names(test)
 
 
-###création d'une fonction
-##carte_leaflet=function(variable = "tx_zone_artificialisee"){}
