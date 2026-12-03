@@ -26,7 +26,6 @@ R/nom_de_la_fonction.R
 
 (le sous-dossier R est réservé aux scripts qui contiennent les fonctions)
 
-# Les packages
 
 ## Les dépendances
 
