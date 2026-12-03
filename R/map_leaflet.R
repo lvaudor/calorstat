@@ -49,7 +49,7 @@ prepa_palette = function(donnees, variable = "tx_zone_artificialisee"){
 
 ##préparation des données
 prepa_data = function(variable = "tx_zone_artificialisee"){
-  iris <- prepare_iris()
+  iris <- calorstat::prepare_iris()
   
   ##import de la couche de donnée
   donnees <- read.csv("data/iris_cosia.csv", sep = ",")
@@ -61,8 +61,4 @@ prepa_data = function(variable = "tx_zone_artificialisee"){
   
   return(iris)
 }
-
-test <- prepa_data()
-names(test)
-
 
