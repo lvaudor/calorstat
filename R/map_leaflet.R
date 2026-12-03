@@ -40,12 +40,15 @@ carte_leaflet=function(){
 
 ##import de la couche de donnée
 
-#donnees <- read.csv2("data/iris_cosia.csv", sep = ",")
+donnees <- read.csv("data/iris_cosia.csv", sep = ",")
 
-#donnees$code_iris<- as.character(donnees$code_iris)
+##jointure
+iris_jointure=iris |> dplyr::mutate(code_iris=as.integer(code_iris)) |> dplyr::left_join(donnees,by="code_iris")
 
-#iris$code_iris <- as.character(iris$code_iris)
 
-#iris <- dplyr::left_join(iris, donnees, by = "code_iris")
-
+##la palette de couleur
+pal <- leaflet::colorNumeric(
+  palette = c("#FAF6F1", "#F79913", "#C80D0B"),
+  domain = iris$tx_zone_artificialisee
+)
 
