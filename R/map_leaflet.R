@@ -52,3 +52,6 @@ pal <- leaflet::colorNumeric(
   domain = iris$tx_zone_artificialisee
 )
 
+
+###création d'une fonction
+##carte_leaflet=function(variable = "tx_zone_artificialisee"){}
