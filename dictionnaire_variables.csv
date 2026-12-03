@@ -10,7 +10,7 @@ CoSIA,tx_surface_eau,Part des surfaces en eau,Proportion de la superficie occup�
 CoSIA,tx_surface_arboree,Part des surfaces arborées,"Proportion de la superficie couverte par de la végétation arborée(feuillu, conifère)"
 Société,TSH_locataire,Taux de résidences principales occupées par des locataires,Part des résidences principales occupées par des ménages locataires.
 Société,TSH_propriétaire,Taux de résidences principales occupées par des propriétaires,Part des résidences principales occupées par leurs propriétaires.
-Société,Tx_suroccup,Taux de suroccupation des logements,"Part des logements concernés par une insuffisance du nombre de pièces au regard de la composition du ménage, selon la définition statistique retenue."
+Société,tx_suroccup,Taux de suroccupation des logements,"Part des logements concernés par une insuffisance du nombre de pièces au regard de la composition du ménage, selon la définition statistique retenue."
 Société,med_niv_vie,Niveau de vie médian,Médiane du revenu disponible des ménages rapporté au nombre d'unités de consommation (UC).
 Société,part_pop5,Part des moins de 5 ans,Proportion de la population âgée de moins de 5 ans dans la population totale.
 Société,part_pop65,Part des plus de 65 ans,Proportion de la population âgée de plus de 65 ans dans la population totale.
