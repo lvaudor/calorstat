@@ -1,4 +1,5 @@
 dicovar = read.csv("dictionnaire_variables.csv")
+data_cosia = read.csv("data/iris_cosia.csv")
 
 ui <- fluidPage(
   tags$head(tags$link(rel = "stylesheet",
@@ -17,8 +18,8 @@ ui <- fluidPage(
         "Description",
         h1("Ceci est un titre de niveau 1"),
         fluidRow(
-          column(width = 3,
-                 h2("paramètres"),
+          column(width = 2,
+                 h2("Paramètres"),
                  selectInput(inputId = "var1", 
                              label = "Choisir une première variable :",
                              choices = dicovar$Nom_var,
@@ -27,38 +28,52 @@ ui <- fluidPage(
                              label = "Choisir une deuxième variable :",
                              choices = dicovar$Nom_var,
                              multiple = FALSE)
-                 ),
+                 ), # Fin colonne Paramètres
           column(width = 6,
                  h2("Carte"),
-                 leaflet::leafletOutput("map", height = 400)),
-          column(width = 3,
-                 h2("Graphique"))
-        ),#fin fluidRow
+                 leaflet::leafletOutput("map", height = 400)
+                 ), # Fin colonne Carte
+          column(width = 4,
+                 h2("Courbe de régression"),
+                 plotOutput(outputId = "plot_reg",
+                            width = "100%",
+                            height = "400px")
+                 ) # Fin colonne Courbe de régression 
+        ), # Fin fluidRow
         fluidRow(
           column(width = 9,
                  h2("Informations métriques"),
                  p("Première variable : ", textOutput("desc_var1", inline = TRUE)), #Ajout textOutput côté ui pour le champs description à afficher
                  p("Deuxième variable : ", textOutput("desc_var2", inline = TRUE)), #Ajout textOutput côté ui pour le champs description à afficher
-                 ), 
+                 ), # Fin colonne Informations 
           column(width = 3,
-                 h2("Tableaux métriques"))
-        )
-      ),#end tabPanel Description
+                 h2("Tableau métriques"))
+        ) # Fin colonne Tableau
+      ), # Fin tabPanel Description
       tabPanel(
         "Discours",
         
-      ),# end tabPanel Discours
+      ),# Fin tabPanel Discours
       tabPanel(
         "Infos",
         p("blablablablablablabla")
-      )#end tabPanel Infos
-  )# end navbarPage
+      )# Fin tabPanel Infos
+  )# Fin navbarPage
 )
 
 # SERVER
 
 server <- function(input, output) {
-  output$map=leaflet::renderLeaflet({carte_leaflet()})
+  output$map = leaflet::renderLeaflet({carte_leaflet()})
+  
+  # Pour afficher le graphique
+  output$plot_reg <- renderPlot({
+    graph_reg(data = data_cosia, 
+              "tx_zone_artificialisee", 
+              "tx_surface_eau",
+              log_x = FALSE, 
+              log_y = FALSE)
+  })
   
   # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
   output$desc_var1 <- renderText({

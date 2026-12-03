@@ -56,7 +56,6 @@ graph_reg <- function(data,
     
     # Thème à personnaliser selon la charte graphique
     ggplot2::theme(
-      plot.title = ggplot2::element_text(family = "Luciole", size = 25L, face = "bold", hjust = 0.5),
       plot.caption = ggplot2::element_text(family = "Luciole", size = 8L, face = "italic", hjust = c(1, 0)),
       axis.title = ggplot2::element_text(family = "Luciole", size = 15L),
       axis.text.x = ggplot2::element_text(family = "Luciole", size = 12L),
@@ -64,7 +63,6 @@ graph_reg <- function(data,
     
     # Gestion de l'habillage (à voir pour les sources)
     ggplot2::labs(
-      title = "Courbe de régression", 
       x = label_x, 
       y = label_y,
       caption = c("GEONUM, 2026", "Sources : ???, 2026"))
