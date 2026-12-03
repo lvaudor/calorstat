@@ -23,10 +23,12 @@ ui <- fluidPage(
                              label = "Choisir une première variable :",
                              choices = dicovar$Nom_var,
                              multiple = FALSE),
+                 uiOutput("desc_var1"),
                  selectInput(inputId = "var2", 
                              label = "Choisir une deuxième variable :",
                              choices = dicovar$Nom_var,
-                             multiple = FALSE)
+                             multiple = FALSE),
+                 uiOutput("desc_var2"),
                  ),
           column(width = 6,
                  h2("carte"),
@@ -54,6 +56,16 @@ ui <- fluidPage(
 # SERVER
 
 server <- function(input, output) {
+  output$desc_var1 <- renderUI({
+    texte_desc <- dicovar$Desc[dicovar$Nom_var == input$var1]
+    p(paste("Information :", texte_desc))
+  })
+  
+  output$desc_var2 <- renderUI({
+    texte_desc <- dicovar$Desc[dicovar$Nom_var == input$var2]
+    p(paste("Information :", texte_desc))
+  })
+  
   output$map = leaflet::renderLeaflet({carte_leaflet()})
 }
 
