@@ -25,3 +25,22 @@
   font-weight: bold;
   font-style: normal;
 }
+
+
+:root {
+  --brun: #49250C;
+  --vert: #0C453C;
+  --orange: #F79913;
+  --brun-clair: #AD7E5F;
+  --rouge: #C80D0B;
+  --fond: #FFFFFF;
+}
+
+
+body {
+  font-family: "Luciole", sans-serif;
+  font-size: 16px;
+  color: var(--brun);
+  background-color: var(--fond);
+  line-height: 1.5;
+}
