@@ -17,23 +17,27 @@ graph_reg <- function(data,
                      label_y = NULL
 ){
   # Gestion dynamique du nom des axes en fonction de la variable choisie
-  if (is.null(label_x)) label_x <- rlang::as_label(rlang::enquo(x_choix))
-  if (is.null(label_y)) label_y <- rlang::as_label(enquo(y_choix))
+  if (is.null(label_x)) label_x <- x_choix
+  if (is.null(label_y)) label_y <- y_choix
   
   # Pour les log()
   if (log_x) label_x <- paste0("log(", label_x, ")")
   if (log_y) label_y <- paste0("log(", label_y, ")")
   
-  # Définition des paramètres x et y pour le graphique
-  x_var <- if (log_x) rlang::expr(log({{ x_choix }})) else rlang::expr({{ x_choix }})
-  y_var <- if (log_y) rlang::expr(log({{ y_choix }})) else rlang::expr({{ y_choix }})
+  # Conversion des chaînes de caractères en symboles rlang
+  x_sym <- rlang::sym(x_choix)
+  y_sym <- rlang::sym(y_choix)
+  
+  # Définition des paramètres x et y pour le graphique avec gestion du log
+  x_var <- if (log_x) rlang::expr(log(!!x_sym)) else x_sym
+  y_var <- if (log_y) rlang::expr(log(!!y_sym)) else y_sym
   
   # Création du graphique
   graph <- ggplot2::ggplot(data, ggplot2::aes(x = !!x_var, y = !!y_var)) +
     # Valeur du jeu de données
-    ggplot2::geom_point(color = "#515151", size = 3) +
+    ggplot2::geom_point(color = "#49250C", size = 3) +
     # Courbe de régression
-    ggplot2::geom_smooth(method = "lm", se = FALSE, color = "#BE5103") +
+    ggplot2::geom_smooth(method = "lm", se = FALSE, color = "#C80D0B") +
     # Affichage de la p-value et du R²
     ggpmisc::stat_poly_eq(
       ggplot2::aes(label = paste(ggplot2::after_stat(rr.label), 
@@ -43,7 +47,7 @@ graph_reg <- function(data,
       parse = TRUE, 
       label.x = "right", 
       label.y = "top", 
-      color = "#BE5103", 
+      color = "#C80D0B", 
       size = 6
       ) +
     
@@ -52,11 +56,11 @@ graph_reg <- function(data,
     
     # Thème à personnaliser selon la charte graphique
     ggplot2::theme(
-      plot.title = ggplot2::element_text(family = "Arial", size = 25L, face = "bold", hjust = 0.5),
-      plot.caption = ggplot2::element_text(family = "Arial", size = 8L, face = "italic", hjust = c(1, 0)),
-      axis.title = ggplot2::element_text(family = "Arial", size = 15L),
-      axis.text.x = ggplot2::element_text(family = "Arial", size = 12L),
-      axis.text.y = ggplot2::element_text(family = "Arial", size = 12L)) +
+      plot.title = ggplot2::element_text(family = "Luciole", size = 25L, face = "bold", hjust = 0.5),
+      plot.caption = ggplot2::element_text(family = "Luciole", size = 8L, face = "italic", hjust = c(1, 0)),
+      axis.title = ggplot2::element_text(family = "Luciole", size = 15L),
+      axis.text.x = ggplot2::element_text(family = "Luciole", size = 12L),
+      axis.text.y = ggplot2::element_text(family = "Luciole", size = 12L)) +
     
     # Gestion de l'habillage (à voir pour les sources)
     ggplot2::labs(
