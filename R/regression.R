@@ -1,4 +1,13 @@
-## Fonction pour un graphique avec une courbe de régression
+#' Fonction pour un graphique avec une courbe de régression
+#' @param data Le jeu de données utilisé pour la fonction
+#' @param x_choix Choix de la variable en x (abscisse)
+#' @param y_choix Choix de la variable en y (ordonnée)
+#' @param log_x Applique un log sur la variable x, soit une multiplication de la variable par une constante (default: FALSE)
+#' @param log_y Applique un log sur la variable y, soit une multiplication de la variable par une constante (default: FALSE)
+#' @param label_x Définit le nom de la légende de l'axe x (default: NULL), soit le nom de la variable x
+#' @param label_y Définit le nom de la légende de l'axe y (default: NULL), soit le nom de la variable y
+#' @return Un graphique avec une courbe de régression
+
 grah_reg <- function(data,
                      x_choix, 
                      y_choix, 
