@@ -48,7 +48,9 @@ prepa_palette = function(donnees, variable = "tx_zone_artificialisee"){
 }
 
 ##préparation des données
-prepa_data = function(variable = "tx_zone_artificialisee"){
+#' @param variable le nom entre guillemets de la variable à ajouter au jeu dde données
+#' @export
+prepa_data = function(){
   iris <- calorstat::prepare_iris()
   
   ##import de la couche de donnée
