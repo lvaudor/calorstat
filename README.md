@@ -19,3 +19,11 @@ Si vous développez une fonction, écrivez-la dans un script R
 R/nom_de_la_fonction.R 
 
 (le sous-dossier R est réservé aux scripts qui contiennent les fonctions)
+
+## Les packages
+
+Vous pouvez soit ajouter les packages (dépendances) nécessaires au fichier DESCRIPTION, soit faire:
+
+`usethis::use_package("nom_du_package")`
+
+Cette commande (executée depuis la console) ira directement écrire le nom du package dans le fichier DESCRIPTION.
