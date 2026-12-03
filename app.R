@@ -45,7 +45,8 @@ ui <- fluidPage(
         )
       ),#end tabPanel Description
       tabPanel(
-        "Discours"
+        "Discours",
+        
       ),# end tabPanel Discours
       tabPanel(
         "Infos",
