@@ -17,9 +17,9 @@ graph_reg(
 \arguments{
 \item{data}{Le jeu de données utilisé pour la fonction}
 
-\item{x_choix}{Choix de la variable en x (abscisse)}
+\item{x_choix}{Choix de la variable en x (abscisse). Passé entre guillemets.}
 
-\item{y_choix}{Choix de la variable en y (ordonnée)}
+\item{y_choix}{Choix de la variable en y (ordonnée). Passé entre guillemets.}
 
 \item{log_x}{Applique un log sur la variable x, soit une multiplication de la variable par une constante (default: FALSE)}
 
