@@ -1,10 +1,50 @@
 
 ui <- fluidPage(
+  tags$head(tags$link(rel="stylesheet",
+                      type="text/css",
+                      href="style.css")),
+  navbarPage(
+    title=
+      img(
+        src = "img/logo.png",
+        height = 35,
+        width = 100
+      ),
+    id="main_menu_tab",
+      # Navigation principale
+      tabPanel(
+        "Description",
+        h1("Ceci est un titre de niveau 1"),
+        fluidRow(
+          column(width=3,
+                 h2("paramètres")),
+          column(width=6,
+                 h2("carte"),
+                 leaflet::leafletOutput("map", height = 400)),
+          column(width=3,
+                 h2("graphique"))
+        ),#fin fluidRow
+        fluidRow(
+          column(width=9,
+                 h2("info métriques")),
+          column(width=3,
+                 h2("tableaux métriques"))
+        )
+      ),#end tabPanel Description
+      tabPanel(
+        "Discours"
+      ),# end tabPanel Discours
+      tabPanel(
+        "Infos",
+        p("blablablablablablabla")
+      )#end tabPanel Infos
+  )# end navbarPage
 )
 
 # SERVER
 
 server <- function(input, output) {
+  output$map=leaflet::renderLeaflet({carte_leaflet()})
 }
 
 # Lancement de l'application
