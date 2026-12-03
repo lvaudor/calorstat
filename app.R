@@ -23,25 +23,25 @@ ui <- fluidPage(
                              label = "Choisir une première variable :",
                              choices = dicovar$Nom_var,
                              multiple = FALSE),
-                 uiOutput("desc_var1"),
                  selectInput(inputId = "var2", 
                              label = "Choisir une deuxième variable :",
                              choices = dicovar$Nom_var,
-                             multiple = FALSE),
-                 uiOutput("desc_var2"),
+                             multiple = FALSE)
                  ),
           column(width = 6,
-                 h2("carte"),
+                 h2("Carte"),
                  leaflet::leafletOutput("map", height = 400)),
           column(width = 3,
-                 h2("graphique"))
+                 h2("Graphique"))
         ),#fin fluidRow
         fluidRow(
-          column(width=9,
-                 h2("info métriques"),
-                 textOutput("description_var")), #Ajout textOutput côté ui pour le champs description à afficher
-          column(width=3,
-                 h2("tableaux métriques"))
+          column(width = 9,
+                 h2("Informations métriques"),
+                 p("Première variable : ", textOutput("desc_var1", inline = TRUE)), #Ajout textOutput côté ui pour le champs description à afficher
+                 p("Deuxième variable : ", textOutput("desc_var2", inline = TRUE)), #Ajout textOutput côté ui pour le champs description à afficher
+                 ), 
+          column(width = 3,
+                 h2("Tableaux métriques"))
         )
       ),#end tabPanel Description
       tabPanel(
@@ -60,25 +60,20 @@ ui <- fluidPage(
 server <- function(input, output) {
   output$map=leaflet::renderLeaflet({carte_leaflet()})
   
-  #Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
-  output$description_var <- renderText({
-    
+  # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
+  output$desc_var1 <- renderText({
     dicovar  |> 
       filter(Nom_var == input$var1) |> 
       pull(Desc)
-    
-  })
-  output$desc_var1 <- renderUI({
-    texte_desc <- dicovar$Desc[dicovar$Nom_var == input$var1]
-    p(paste("Information :", texte_desc))
   })
   
-  output$desc_var2 <- renderUI({
-    texte_desc <- dicovar$Desc[dicovar$Nom_var == input$var2]
-    p(paste("Information :", texte_desc))
+  # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
+  output$desc_var2 <- renderText({
+    dicovar  |> 
+      filter(Nom_var == input$var2) |> 
+      pull(Desc)
   })
   
-  output$map = leaflet::renderLeaflet({carte_leaflet()})
 }
 
 # Lancement de l'application
