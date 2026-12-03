@@ -37,9 +37,10 @@ ui <- fluidPage(
                  h2("graphique"))
         ),#fin fluidRow
         fluidRow(
-          column(width = 9,
-                 h2("info métriques")),
-          column(width = 3,
+          column(width=9,
+                 h2("info métriques"),
+                 textOutput("description_var")), #Ajout textOutput côté ui pour le champs description à afficher
+          column(width=3,
                  h2("tableaux métriques"))
         )
       ),#end tabPanel Description
@@ -56,6 +57,16 @@ ui <- fluidPage(
 # SERVER
 
 server <- function(input, output) {
+  output$map=leaflet::renderLeaflet({carte_leaflet()})
+  
+  #Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
+  output$description_var <- renderText({
+    
+    dicovar  |> 
+      filter(Nom_var == input$var1) |> 
+      pull(Desc)
+    
+  })
   output$desc_var1 <- renderUI({
     texte_desc <- dicovar$Desc[dicovar$Nom_var == input$var1]
     p(paste("Information :", texte_desc))
