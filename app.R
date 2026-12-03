@@ -63,15 +63,15 @@ server <- function(input, output) {
   # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
   output$desc_var1 <- renderText({
     dicovar  |> 
-      filter(Nom_var == input$var1) |> 
-      pull(Desc)
+      dplyr::filter(Nom_var == input$var1) |> 
+      dplyr::pull(Desc)
   })
-  
+
   # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
   output$desc_var2 <- renderText({
     dicovar  |> 
-      filter(Nom_var == input$var2) |> 
-      pull(Desc)
+      dplyr::filter(Nom_var == input$var2) |> 
+      dplyr::pull(Desc)
   })
   
 }
