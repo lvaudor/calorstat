@@ -1,33 +1,43 @@
+dicovar = read.csv("dictionnaire_variables.csv")
 
 ui <- fluidPage(
-  tags$head(tags$link(rel="stylesheet",
-                      type="text/css",
-                      href="style.css")),
+  tags$head(tags$link(rel = "stylesheet",
+                      type = "text/css",
+                      href = "style.css")),
   navbarPage(
-    title=
+    title =
       img(
         src = "img/logo.png",
         height = 35,
         width = 100
       ),
-    id="main_menu_tab",
+    id = "main_menu_tab",
       # Navigation principale
       tabPanel(
         "Description",
         h1("Ceci est un titre de niveau 1"),
         fluidRow(
-          column(width=3,
-                 h2("paramètres")),
-          column(width=6,
+          column(width = 3,
+                 h2("paramètres"),
+                 selectInput(inputId = "var1", 
+                             label = "Choisir une première variable :",
+                             choices = dicovar$Nom_var,
+                             multiple = FALSE),
+                 selectInput(inputId = "var2", 
+                             label = "Choisir une deuxième variable :",
+                             choices = dicovar$Nom_var,
+                             multiple = FALSE)
+                 ),
+          column(width = 6,
                  h2("carte"),
                  leaflet::leafletOutput("map", height = 400)),
-          column(width=3,
+          column(width = 3,
                  h2("graphique"))
         ),#fin fluidRow
         fluidRow(
-          column(width=9,
+          column(width = 9,
                  h2("info métriques")),
-          column(width=3,
+          column(width = 3,
                  h2("tableaux métriques"))
         )
       ),#end tabPanel Description
@@ -44,7 +54,7 @@ ui <- fluidPage(
 # SERVER
 
 server <- function(input, output) {
-  output$map=leaflet::renderLeaflet({carte_leaflet()})
+  output$map = leaflet::renderLeaflet({carte_leaflet()})
 }
 
 # Lancement de l'application
