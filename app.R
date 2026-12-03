@@ -37,7 +37,14 @@ ui <- fluidPage(
                  h2("Courbe de régression"),
                  plotOutput(outputId = "plot_reg",
                             width = "100%",
-                            height = "400px")
+                            height = "400px"),
+                 
+                 # TEST BOUTONS
+                 div(
+                   style = "display: flex; gap: 10px; align-items: center;",
+                   checkboxInput(inputId = "log_x", label = "Log sur l'axe X", value = FALSE),
+                   checkboxInput(inputId = "log_y", label = "Log sur l'axe Y", value = FALSE))
+                 
                  ) # Fin colonne Courbe de régression 
         ), # Fin fluidRow
         fluidRow(
@@ -68,11 +75,13 @@ server <- function(input, output) {
   
   # Pour afficher le graphique
   output$plot_reg <- renderPlot({
+    # S'assure que les variables sont sélectionnées avant d'exécuter le code
+    req(input$var1, input$var2)
     graph_reg(data = data_cosia, 
-              "tx_zone_artificialisee", 
-              "tx_surface_eau",
-              log_x = FALSE, 
-              log_y = FALSE)
+              x_choix = input$var1, 
+              y_choix = input$var2,
+              log_x = input$log_x, 
+              log_y = input$log_y)
   })
   
   # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi

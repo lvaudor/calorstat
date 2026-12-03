@@ -58,8 +58,8 @@ graph_reg <- function(data,
     ggplot2::theme(
       plot.caption = ggplot2::element_text(family = "Luciole", size = 8L, face = "italic", hjust = c(1, 0)),
       axis.title = ggplot2::element_text(family = "Luciole", size = 15L),
-      axis.text.x = ggplot2::element_text(family = "Luciole", size = 12L),
-      axis.text.y = ggplot2::element_text(family = "Luciole", size = 12L)) +
+      axis.text.x = ggplot2::element_text(family = "Luciole", size = 10L),
+      axis.text.y = ggplot2::element_text(family = "Luciole", size = 10L)) +
     
     # Gestion de l'habillage (à voir pour les sources)
     ggplot2::labs(
