@@ -64,8 +64,8 @@ server <- function(input, output) {
   output$description_var <- renderText({
     
     dicovar  |> 
-      filter(Nom_var == input$var1) |> 
-      pull(Desc)
+      dplyr::filter(Nom_var == input$var1) |> 
+      dplyr::pull(Desc)
     
   })
   output$desc_var1 <- renderUI({
