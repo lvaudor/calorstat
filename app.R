@@ -1,3 +1,8 @@
+library(shiny)
+# install.packages('happign')
+library(happign)
+library(dplyr)
+
 dicovar=read.csv("dictionnaire_variables.csv")
 ui <- fluidPage(
   tags$head(tags$link(rel="stylesheet",
@@ -28,7 +33,8 @@ ui <- fluidPage(
         ),#fin fluidRow
         fluidRow(
           column(width=9,
-                 h2("info métriques")),
+                 h2("info métriques"),
+                 textOutput("description_var")), #Ajout textOutput côté ui pour le champs description à afficher
           column(width=3,
                  h2("tableaux métriques"))
         )
@@ -47,6 +53,15 @@ ui <- fluidPage(
 
 server <- function(input, output) {
   output$map=leaflet::renderLeaflet({carte_leaflet()})
+  
+  #Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
+  output$description_var <- renderText({
+    
+    dicovar  |> 
+      filter(Nom_var == input$var1) |> 
+      pull(Desc)
+    
+  })
 }
 
 # Lancement de l'application
