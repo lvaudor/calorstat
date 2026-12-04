@@ -1,5 +1,5 @@
-dicovar = read.csv("dictionnaire_variables.csv")
 data_cosia = read.csv("data/iris_cosia.csv")
+dicovar = read.csv("dictionnaire_variables.csv")
 
 ui <- fluidPage(
   tags$head(tags$link(rel = "stylesheet",
@@ -20,13 +20,14 @@ ui <- fluidPage(
         fluidRow(
           column(width = 2,
                  h2("Paramètres"),
+                 choix_variables <- setNames(dicovar$Var, dicovar$Nom_var),
                  selectInput(inputId = "var1", 
                              label = "Choisir une première variable :",
-                             choices = dicovar$Nom_var,
+                             choices = choix_variables,
                              multiple = FALSE),
                  selectInput(inputId = "var2", 
                              label = "Choisir une deuxième variable :",
-                             choices = dicovar$Nom_var,
+                             choices = choix_variables,
                              multiple = FALSE)
                  ), # Fin colonne Paramètres
           column(width = 6,

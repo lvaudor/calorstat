@@ -51,10 +51,8 @@ graph_reg <- function(data,
       size = 6
       ) +
     
-    # Couleurs à revoir en fonction de la charte graphique
+    # Thème minimal et tailles de police
     ggplot2::theme_minimal(base_size = 14) +
-    
-    # Thème à personnaliser selon la charte graphique
     ggplot2::theme(
       plot.caption = ggplot2::element_text(family = "Luciole", size = 8L, face = "italic", hjust = c(1, 0)),
       axis.title = ggplot2::element_text(family = "Luciole", size = 15L),
@@ -66,5 +64,6 @@ graph_reg <- function(data,
       x = label_x, 
       y = label_y,
       caption = c("GEONUM, 2026", "Sources : ???, 2026"))
+  
   return(graph)  
 }
