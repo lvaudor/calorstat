@@ -1,6 +1,12 @@
 data_cosia = read.csv("data/iris_cosia.csv")
 dicovar = read.csv("dictionnaire_variables.csv")
 
+# Préparation et nettoyage des choix pour que la courbe de régression s'affiche bien
+valeurs <- trimws(as.character(dicovar$Var))
+noms <- trimws(as.character(dicovar$Nom_var))
+choix_variables <- stats::setNames(valeurs, noms)
+
+
 ui <- fluidPage(
   tags$head(tags$link(rel = "stylesheet",
                       type = "text/css",
@@ -20,7 +26,6 @@ ui <- fluidPage(
         fluidRow(
           column(width = 2,
                  h2("Paramètres"),
-                 choix_variables <- setNames(dicovar$Var, dicovar$Nom_var),
                  selectInput(inputId = "var1", 
                              label = "Choisir une première variable :",
                              choices = choix_variables,
@@ -40,7 +45,6 @@ ui <- fluidPage(
                             width = "100%",
                             height = "400px"),
                  
-                 # TEST BOUTONS
                  div(
                    style = "display: flex; gap: 10px; align-items: center;",
                    checkboxInput(inputId = "log_x", label = "Log sur l'axe X", value = FALSE),
@@ -87,15 +91,17 @@ server <- function(input, output) {
   
   # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
   output$desc_var1 <- renderText({
+    req(input$var1)
     dicovar  |> 
-      dplyr::filter(Nom_var == input$var1) |> 
+      dplyr::filter(Var == input$var1) |> 
       dplyr::pull(Desc)
   })
 
   # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
   output$desc_var2 <- renderText({
+    req(input$var2)
     dicovar  |> 
-      dplyr::filter(Nom_var == input$var2) |> 
+      dplyr::filter(Var == input$var2) |> 
       dplyr::pull(Desc)
   })
   
