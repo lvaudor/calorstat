@@ -1,20 +1,27 @@
-library(shiny)
-library(tidyverse)
-library(sf)
-library(leaflet)
-library(wordcloud)
-library(RColorBrewer)
-library(SnowballC)   # install.packages("SnowballC") 
-library(widyr)
-
-library(tidytext)
-library(proustr)
-library(koRpus)
-library(ggwordcloud)
-
+# library(shiny)
+# library(tidyverse)
+# library(sf)
+# library(leaflet)
+# library(wordcloud)
+# library(RColorBrewer)
+# library(SnowballC)   # install.packages("SnowballC") 
+# library(widyr)
+# 
+# library(tidytext)
+# library(proustr)
+# library(koRpus)
+# library(ggwordcloud)
+library(calorstat)
 # ---- Données ---------------------------------------------------------------
-tok=prepare_corpus()
-
+data(corpus_tokenized)
+tok=corpus_tokenized
+base_quartiers <- read.csv(
+  "data-raw/base_quartier.csv", 
+  stringsAsFactors = FALSE,
+  fileEncoding = "UTF-8"
+)
+articles_prep <- base_quartiers %>%
+  mutate(texte_recherche = str_to_lower(paste(titre, texte)))
 # ---- Interface --------------------------------------------------------------
 
 ui <- fluidPage(

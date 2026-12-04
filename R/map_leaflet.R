@@ -47,7 +47,7 @@ prepa_palette = function(donnees, variable = "tx_zone_artificialisee"){
   return(pal)
 }
 
-##préparation des données
+#' Préparation des données IRIS par jointure avec les attributs
 #' @param variable le nom entre guillemets de la variable à ajouter au jeu dde données
 #' @export
 prepa_data = function(){

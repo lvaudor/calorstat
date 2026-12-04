@@ -2,5 +2,6 @@
 
 export(carte_leaflet)
 export(graph_reg)
+export(prepa_data)
 export(prepare_iris)
 export(query_usgs)
