@@ -1,4 +1,11 @@
+data_cosia = read.csv("data/iris_cosia.csv")
 dicovar = read.csv("dictionnaire_variables.csv")
+
+# Préparation et nettoyage des choix pour que la courbe de régression s'affiche bien
+valeurs <- trimws(as.character(dicovar$Var))
+noms <- trimws(as.character(dicovar$Nom_var))
+choix_variables <- stats::setNames(valeurs, noms)
+
 
 ui <- fluidPage(
   tags$head(tags$link(rel = "stylesheet",
@@ -17,60 +24,84 @@ ui <- fluidPage(
         "Description",
         h1("Ceci est un titre de niveau 1"),
         fluidRow(
-          column(width = 3,
-                 h2("paramètres"),
+          column(width = 2,
+                 h2("Paramètres"),
                  selectInput(inputId = "var1", 
                              label = "Choisir une première variable :",
-                             choices = dicovar$Nom_var,
+                             choices = choix_variables,
                              multiple = FALSE),
                  selectInput(inputId = "var2", 
                              label = "Choisir une deuxième variable :",
-                             choices = dicovar$Nom_var,
+                             choices = choix_variables,
                              multiple = FALSE)
-                 ),
+                 ), # Fin colonne Paramètres
           column(width = 6,
                  h2("Carte"),
-                 leaflet::leafletOutput("map", height = 400)),
-          column(width = 3,
-                 h2("Graphique"))
-        ),#fin fluidRow
+                 leaflet::leafletOutput("map", height = 400)
+                 ), # Fin colonne Carte
+          column(width = 4,
+                 h2("Courbe de régression"),
+                 plotOutput(outputId = "plot_reg",
+                            width = "100%",
+                            height = "400px"),
+                 
+                 div(
+                   style = "display: flex; gap: 10px; align-items: center;",
+                   checkboxInput(inputId = "log_x", label = "Log sur l'axe X", value = FALSE),
+                   checkboxInput(inputId = "log_y", label = "Log sur l'axe Y", value = FALSE))
+                 
+                 ) # Fin colonne Courbe de régression 
+        ), # Fin fluidRow
         fluidRow(
           column(width = 9,
                  h2("Informations métriques"),
                  p("Première variable : ", textOutput("desc_var1", inline = TRUE)), #Ajout textOutput côté ui pour le champs description à afficher
                  p("Deuxième variable : ", textOutput("desc_var2", inline = TRUE)), #Ajout textOutput côté ui pour le champs description à afficher
-                 ), 
+                 ), # Fin colonne Informations 
           column(width = 3,
-                 h2("Tableaux métriques"))
-        )
-      ),#end tabPanel Description
+                 h2("Tableau métriques"))
+        ) # Fin colonne Tableau
+      ), # Fin tabPanel Description
       tabPanel(
         "Discours",
         
-      ),# end tabPanel Discours
+      ),# Fin tabPanel Discours
       tabPanel(
         "Infos",
         p("blablablablablablabla")
-      )#end tabPanel Infos
-  )# end navbarPage
+      )# Fin tabPanel Infos
+  )# Fin navbarPage
 )
 
 # SERVER
 
 server <- function(input, output) {
-  output$map=leaflet::renderLeaflet({carte_leaflet()})
+  output$map = leaflet::renderLeaflet({carte_leaflet()})
+  
+  # Pour afficher le graphique
+  output$plot_reg <- renderPlot({
+    # S'assure que les variables sont sélectionnées avant d'exécuter le code
+    req(input$var1, input$var2)
+    graph_reg(data = data_cosia, 
+              x_choix = input$var1, 
+              y_choix = input$var2,
+              log_x = input$log_x, 
+              log_y = input$log_y)
+  })
   
   # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
   output$desc_var1 <- renderText({
+    req(input$var1)
     dicovar  |> 
-      dplyr::filter(Nom_var == input$var1) |> 
+      dplyr::filter(Var == input$var1) |> 
       dplyr::pull(Desc)
   })
 
   # Ajout renderText pour le textOutput pour output la description en fonction de $Nom_var choisi
   output$desc_var2 <- renderText({
+    req(input$var2)
     dicovar  |> 
-      dplyr::filter(Nom_var == input$var2) |> 
+      dplyr::filter(Var == input$var2) |> 
       dplyr::pull(Desc)
   })
   
