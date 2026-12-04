@@ -1,5 +1,6 @@
 data_cosia = read.csv("data/iris_cosia.csv")
-dicovar = read.csv("dictionnaire_variables.csv")
+dicovar = read.csv("data-raw/dictionnaire_variables.csv") |> 
+  dplyr::filter(Theme=="CoSIA")
 
 # Préparation et nettoyage des choix pour que la courbe de régression s'affiche bien
 valeurs <- trimws(as.character(dicovar$Var))
@@ -22,7 +23,6 @@ ui <- fluidPage(
       # Navigation principale
       tabPanel(
         "Description",
-        h1("Ceci est un titre de niveau 1"),
         fluidRow(
           column(width = 2,
                  h2("Paramètres"),
@@ -33,7 +33,8 @@ ui <- fluidPage(
                  selectInput(inputId = "var2", 
                              label = "Choisir une deuxième variable :",
                              choices = choix_variables,
-                             multiple = FALSE)
+                             multiple = FALSE,
+                             selected= choix_variables[2])
                  ), # Fin colonne Paramètres
           column(width = 6,
                  h2("Carte"),
