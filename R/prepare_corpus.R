@@ -1,6 +1,6 @@
 # Cette fonction prépare le corpus en tokénisant et racinisant les mots
 prepare_corpus=function(){
-  data_presse <- readr::read.csv2("data-raw/csv_output.csv", header=TRUE,sep=",")|>
+  data_presse <- read.csv2("data-raw/csv_output.csv", header=TRUE,sep=",")|>
     dplyr::filter(journal_clean == "Le Progrès")|>
     dplyr::mutate(id_article = row_number())|>
     dplyr::select(-heure, -minute, -seconde, -date, -url) |>
@@ -16,7 +16,7 @@ prepare_corpus=function(){
     dplyr::ungroup() |>
     dplyr::select(-longueur) |>
     dplyr::mutate(id_article = row_number())
-  data_analyse <- data_progres |>
+  data_analyse <- data_presse |>
     dplyr::filter(!reprise) |>
     dplyr::mutate(
       texte = texte |>
