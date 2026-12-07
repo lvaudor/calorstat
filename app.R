@@ -2,6 +2,7 @@
 dicovar = read.csv("data-raw/dictionnaire_variables.csv") |> 
   dplyr::filter(Theme!="Température")
 data(iris)
+
 # Préparation et nettoyage des choix pour que la courbe de régression s'affiche bien
 valeurs <- trimws(as.character(dicovar$Var))
 noms <- trimws(as.character(dicovar$Nom_var))
