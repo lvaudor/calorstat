@@ -1,41 +1,103 @@
-#' Cette fonction crée la carte leaflet qui montre les iris au niveau de la métropole
+
+#' Création carte leaflet
+#' @param data_sf les données à tracer
+#' @param var_col le nom de la variable qui définit l'échelle de couleur
+#' @param titre le titre
+#' @param titre_legende le titre de la légende
+#' @param sources les sources
+#' @param borner_classes Doit-on borner les classes. Valeur par défaut TRUE
+#' @param k_min Nombre de classes minimal (par défaut: 3)
+#' @param k_max Nombre de classes maximal (par défaut: 6)
 #' @export
-carte_leaflet=function(){
-  iris=prepare_iris()
-#iris_test <- prepare_iris()
+creer_carte_iris <- function(data_sf, var_col, titre = "Titre", titre_legende = "Légende",
+                             sources = "Sources", borner_classes = TRUE, k_min = 3, k_max = 6) {
+  if (!var_col %in% names(data_sf)) {
+    stop(paste0("La colonne '", var_col, "' est introuvable dans data_sf."))
+  }
   
-  Titre = "Titre2" # fonction titre à adapter
-  Titre_légende = "titrelégendeàadapter"
-  Sources = "Les sources"
-  map <- leaflet::leaflet(
-    data = iris,
+  req_vals <- data_sf[[var_col]]
+  if (!is.numeric(req_vals)) {
+    stop(paste0("La colonne '", var_col, "' doit être numérique (type actuel : ", class(req_vals)[1], ")."))
+  }
+  
+  vals_clean <- req_vals[is.finite(req_vals)]
+  
+  # 1.4.1 Diagnostic et paramètres
+  diag <- determiner_discretisation(
+    vals_clean,
+    borner_classes = borner_classes,
+    k_min = k_min,
+    k_max = k_max
+  )
+  
+  # 1.4.2 Calcul des bornes (bins)
+  if (diag$methode == "geometrique") {
+    bins <- breaks_geometrique(vals_clean, diag$nb_classes)
+  } else if (diag$methode == "arithmetique") {
+    bins <- breaks_arithmetique(vals_clean, diag$nb_classes)
+  } else {
+    ci <- classInt::classIntervals(
+      var = vals_clean,
+      n = diag$nb_classes,
+      style = diag$methode
+    )
+    bins <- ci$brks
+  }
+  
+  bins <- unique(sort(bins))
+  pal <- leaflet::colorBin(
+    palette = "YlOrRd",
+    domain = req_vals,
+    bins = bins,
+    na.color = "#dbd9d9"
+  )
+  
+  # 1.4.3 Carte Leaflet
+  leaflet::leaflet(
+    data = data_sf,
     width = 700,
-    height = 700) |> 
-    leaflet::addPolygons(color="#bab8b8",
-                         weight = 1,
-                         smoothFactor =0.5,
-                         opacity = 1.0,
-                         fillColor = "#dbd9d9",
-                         fillOpacity = 0.5,
-                         label = ~nom_iris,
-                         highlightOptions = leaflet::highlightOptions (color = "darkred",
-                                                                       weight = 2,
-                                                                       bringToFront = TRUE)) |> 
+    height = 700
+  ) |>
+    leaflet::addPolygons(
+      color = "#bab8b8",
+      weight = 1,
+      smoothFactor = 0.5,
+      opacity = 1.0,
+      fillColor = ~pal(req_vals),
+      fillOpacity = 0.75,
+      label = ~paste0(nom_iris, " : ", round(req_vals, 2)),
+      labelOptions = leaflet::labelOptions(
+        sticky = TRUE,
+        permanent = FALSE
+      ),
+      highlightOptions = leaflet::highlightOptions(
+        color = "darkred",
+        weight = 2,
+        bringToFront = TRUE
+      )
+    ) |>
     leaflet::addControl(
-      html = (paste0("<div style='font-weight: bold; font-size: 24px; color: #00000;'>",Titre,"</div>")),
-      position = "topright") |> 
-    leaflet::addControl(Sources,
-                        position ="bottomleft") |> 
-    # addLegend(pal,
-    #       values,
-    #      opacity = 0.7,
-    #      title = Titre_légende,
-    #     position = "bottomright") %>%
-    leaflet::addProviderTiles(leaflet::providers$Stadia.StamenToner) 
-  
-  map=leaflet::fitBounds(map, 4.6, 45.51, 5.16, 45.98, options = list())
-  return(map)
+      html = paste0(
+        "<div style='font-weight: bold; font-size: 20px; color: #000000;'>", titre, "</div>",
+        "<div style='font-size: 12px; color: #333333;'>",
+        diag$type_distribution, "<br>",
+        "Discrétisation : ", diag$label_methode, " (", length(bins) - 1, " classes)",
+        "</div>"
+      ),
+      position = "topright"
+    ) |>
+    leaflet::addControl(sources, position = "bottomleft") |>
+    leaflet::addLegend(
+      pal = pal,
+      values = req_vals,
+      opacity = 0.8,
+      title = titre_legende,
+      position = "bottomright"
+    ) |>
+    leaflet::addProviderTiles(leaflet::providers$Stadia.StamenToner) |>
+    leaflet::fitBounds(4.6, 45.51, 5.16, 45.98, options = list())
 }
+
 
 #################################################################
 ##la palette de couleur
@@ -48,18 +110,19 @@ prepa_palette = function(donnees, variable = "tx_zone_artificialisee"){
 }
 
 #' Préparation des données IRIS par jointure avec les attributs
-#' @param variable le nom entre guillemets de la variable à ajouter au jeu dde données
+#' @param iris_geom   
 #' @export
-prepa_data = function(){
-  iris <- calorstat::prepare_iris()
-  
+prepa_data = function(iris_geom){
   ##import de la couche de donnée
-  donnees <- read.csv("data/iris_cosia.csv", sep = ",")
+  attributs <- read.csv("data/iris_cosia.csv", sep = ",")
+  
+  attributs = dplyr::bind_cols(attributs |> dplyr::select(code_iris),
+                        attributs[,which(!(colnames(attributs) %in% colnames(iris_geom)))])
   
   ##jointure
-  iris <- iris |>
+  iris <- iris_geom |>
     dplyr::mutate(code_iris = as.integer(code_iris)) |>
-    dplyr::left_join(donnees, by = "code_iris")
+    dplyr::left_join(attributs, by = "code_iris")
   
   return(iris)
 }

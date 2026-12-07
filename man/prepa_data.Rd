@@ -4,10 +4,10 @@
 \alias{prepa_data}
 \title{Préparation des données IRIS par jointure avec les attributs}
 \usage{
-prepa_data()
+prepa_data(iris_geom)
 }
 \arguments{
-\item{variable}{le nom entre guillemets de la variable à ajouter au jeu dde données}
+\item{iris_geom}{}
 }
 \description{
 Préparation des données IRIS par jointure avec les attributs
