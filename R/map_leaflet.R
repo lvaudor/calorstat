@@ -114,15 +114,17 @@ prepa_palette = function(donnees, variable = "tx_zone_artificialisee"){
 #' @export
 prepa_data = function(iris_geom){
   ##import de la couche de donnée
-  attributs <- read.csv("data/iris_cosia.csv", sep = ",")
-  
-  attributs = dplyr::bind_cols(attributs |> dplyr::select(code_iris),
-                        attributs[,which(!(colnames(attributs) %in% colnames(iris_geom)))])
-  
+  attributs_cosia <- read.csv("data/iris_cosia.csv", sep = ",") |> 
+    dplyr::select(-X,-cleabs,-code_insee,-nom_commune,-iris,-nom_iris,-type_iris,-area_iris)
+  attributs_societe <- read.csv("data/iris_societe.csv", sep = ",")|> 
+    dplyr::select(-cleabs,-code_insee,-nom_commune,-iris,-nom_iris,-type_iris) |> 
+    dplyr::mutate_if(is.character,function(x){x[which(x=="ns")]=NA;return(x)}) |> 
+    dplyr::mutate_if(is.character,as.numeric)
   ##jointure
   iris <- iris_geom |>
     dplyr::mutate(code_iris = as.integer(code_iris)) |>
-    dplyr::left_join(attributs, by = "code_iris")
+    dplyr::left_join(attributs_cosia, by = "code_iris") |> 
+    dplyr::left_join(attributs_societe, by = "code_iris")
   
   return(iris)
 }
