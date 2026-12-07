@@ -1,8 +1,8 @@
 #' Prépare les données iris 
 #' @export
 #' @examples
-#' prepare_iris()
-prepare_iris=function(){
+#' prepare_iris_geom()
+prepare_iris_geom=function(){
   epci_grandlyon <- happign::get_wfs(layer = "ADMINEXPRESS-COG.2026:epci", query="code_siren='200046977'") |>
     sf::st_transform(4326)
   # Récupération IRIS et épuration de la couche

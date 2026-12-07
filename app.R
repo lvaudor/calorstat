@@ -1,7 +1,7 @@
-data_cosia = read.csv("data/iris_cosia.csv")
+#data_cosia = read.csv("data/iris_cosia.csv")
 dicovar = read.csv("data-raw/dictionnaire_variables.csv") |> 
   dplyr::filter(Theme=="CoSIA")
-
+data(iris)
 # Préparation et nettoyage des choix pour que la courbe de régression s'affiche bien
 valeurs <- trimws(as.character(dicovar$Var))
 noms <- trimws(as.character(dicovar$Nom_var))
@@ -77,13 +77,29 @@ ui <- fluidPage(
 # SERVER
 
 server <- function(input, output) {
-  output$map = leaflet::renderLeaflet({carte_leaflet()})
+  
+
+  iris_attributs=reactive({
+    iris=iris |>
+      dplyr::select(nom_iris, code_iris, input$var1, input$var2)
+  })
+  
+  output$map = leaflet::renderLeaflet({
+    creer_carte_iris(
+      data_sf = iris,
+      var_col = input$var1,
+      titre = dicovar$Nom_var[which(dicovar$Var==input$var1)],
+      titre_legende = input$var1,
+      sources = "INSEE / IGN"
+    )  
+    
+  })
   
   # Pour afficher le graphique
   output$plot_reg <- renderPlot({
     # S'assure que les variables sont sélectionnées avant d'exécuter le code
     req(input$var1, input$var2)
-    graph_reg(data = data_cosia, 
+    graph_reg(data = iris_attributs(), 
               x_choix = input$var1, 
               y_choix = input$var2,
               log_x = input$log_x, 
