@@ -1,7 +1,6 @@
-#data_cosia = read.csv("data/iris_cosia.csv")
 dicovar = read.csv("data-raw/dictionnaire_variables.csv") |> 
   dplyr::filter(Theme!="Température")
-data(iris)
+data(calordat)
 
 # Préparation et nettoyage des choix pour que la courbe de régression s'affiche bien
 valeurs <- trimws(as.character(dicovar$Var))
@@ -55,17 +54,19 @@ ui <- fluidPage(
                  ) # Fin colonne Courbe de régression 
         ), # Fin fluidRow
         fluidRow(
-          column(width = 9,
+          column(width = 8,
                  h2("Informations métriques"),
                  p("Première variable : ", textOutput("desc_var1", inline = TRUE)), #Ajout textOutput côté ui pour le champs description à afficher
                  p("Deuxième variable : ", textOutput("desc_var2", inline = TRUE)), #Ajout textOutput côté ui pour le champs description à afficher
                  ), # Fin colonne Informations 
-          column(width = 3,
-                 h2("Tableau métriques"))
-        ) # Fin colonne Tableau
+          column(width = 4,
+                 h2("Tableau métriques"),
+                 dataTableOutput("tableau")
+                 )# Fin colonne Tableau
+        )# Fin fluidRow 
       ), # Fin tabPanel Description
       tabPanel(
-        "Discours",
+        "Discours"
         
       ),# Fin tabPanel Discours
       tabPanel(
@@ -80,14 +81,14 @@ ui <- fluidPage(
 server <- function(input, output) {
   
 
-  iris_attributs=reactive({
-    iris=iris |>
+  calordat_select=reactive({
+    calordat <- calordat |>
       dplyr::select(nom_iris, code_iris, input$var1, input$var2)
   })
   
   output$map = leaflet::renderLeaflet({
     creer_carte_iris(
-      data_sf = iris,
+      data_sf = calordat,
       var_col = input$var1,
       titre = dicovar$Nom_var[which(dicovar$Var==input$var1)],
       titre_legende = input$var1,
@@ -100,7 +101,7 @@ server <- function(input, output) {
   output$plot_reg <- renderPlot({
     # S'assure que les variables sont sélectionnées avant d'exécuter le code
     req(input$var1, input$var2)
-    graph_reg(data = iris_attributs(), 
+    graph_reg(data = calordat_select(), 
               x_choix = input$var1, 
               y_choix = input$var2,
               log_x = input$log_x, 
@@ -121,6 +122,11 @@ server <- function(input, output) {
     dicovar  |> 
       dplyr::filter(Var == input$var2) |> 
       dplyr::pull(Desc)
+  })
+  
+  output$tableau <-renderDataTable({
+    calordat_select() |> 
+      sf::st_drop_geometry()
   })
   
 }
